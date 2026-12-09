@@ -12,6 +12,13 @@ const CALL =
 const botDir = process.env.MAKEFUN_BOT_DIR ?? process.cwd();
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? join(botDir, "output");
 
+if (CALL.length < 1 || CALL.length > 240 || CALL.trim().length === 0) {
+  console.error(
+    `Invalid entry: call must be 1-240 characters and not only whitespace (got ${CALL.length}).`,
+  );
+  process.exit(1);
+}
+
 mkdirSync(resolve(outputDir), { recursive: true });
 writeFileSync(join(resolve(outputDir), "entry.txt"), `${CALL}\n`, "utf8");
 console.log(`Wrote ${CALL.length} characters to entry.txt`);
