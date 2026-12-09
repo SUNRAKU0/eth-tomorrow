@@ -6,6 +6,10 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
+// Bounty gate: the entry must be one or two sentences, 1-240 characters,
+// stating a direction, one key catalyst, and one exact invalidation price
+// (a single ETH price, no range or approximation). The program writes the
+// call to /output/entry.txt.
 const CALL =
   "ETH drops to $1,380 tomorrow as the 33% monthly slide extends and sellers defend $1,467. Invalid if ETH closes above $1,467.";
 
